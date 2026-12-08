@@ -7,13 +7,9 @@
 
 body {
   font-family: 'Fredoka', cursive;
-  background-image: url('background.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: #6f8f3a;
   min-height: 100vh;
-  min-height: 100dvh; /* Dynamic viewport height for mobile */
+  min-height: 100dvh;
   padding: 20px;
   position: relative;
   overflow-x: hidden;
@@ -22,9 +18,28 @@ body {
   image-rendering: crisp-edges;
 }
 
+.parallax-bg {
+  position: fixed;
+  top: -15%;
+  left: 0;
+  width: 100%;
+  height: 130%;
+  background-image: url('background.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
 
 .game-container {
-  max-width: 600px;
+  max-width: 980px;
   margin: 0 auto;
   background: transparent;
   border-radius: 30px;
@@ -35,7 +50,7 @@ body {
 
 .game-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 68px;
 }
 
 h1 {
@@ -59,9 +74,9 @@ h1 {
 .game-subtitle {
   font-family: 'Press Start 2P', cursive;
   font-size: 0.6em;
-  color: #939F5C;
+  color: #BBCE8A;
   font-style: normal;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   line-height: 1.4;
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
@@ -69,11 +84,148 @@ h1 {
   text-shadow: 2px 2px 0px #313715;
 }
 
+.play-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 36px;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.game-side {
+  flex: 1 1 420px;
+  max-width: 460px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 72px;
+}
+
+.side-controls {
+  margin-top: 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.board-controls {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.mobile-controls {
+  display: none;
+}
+
+.game-instructions {
+  max-width: none;
+  margin: 0;
+  padding: 14px 18px 12px;
+  background: #D16014;
+  border: 4px solid #D16014;
+  box-shadow:
+    6px 6px 0px #313715,
+    inset 2px 2px 0px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.instructions-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.05em;
+  color: #313715;
+  text-align: center;
+  margin: 0 0 14px;
+  line-height: 1.4;
+  text-shadow: 2px 2px 0px #E2F9B8;
+}
+
+.game-instructions ol {
+  margin: 0;
+  padding-left: 0;
+  list-style-position: inside;
+  font-family: 'Fredoka', cursive;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: #E2F9B8;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.game-instructions li + li {
+  margin-top: 6px;
+}
+
 .puzzle-container {
   display: flex;
   justify-content: center;
-  margin: 30px 0;
+  margin: 0;
+  flex: 0 0 auto;
 }
+
+@media (max-width: 1024px) {
+  .game-container {
+    max-width: 920px;
+    padding: 28px;
+  }
+
+  .game-header {
+    margin-bottom: 48px;
+  }
+
+  .play-area {
+    gap: 24px;
+  }
+
+  .game-side {
+    flex: 1 1 300px;
+    max-width: 360px;
+    margin-top: 36px;
+  }
+
+  h1 {
+    font-size: 1.45em;
+  }
+
+  .game-subtitle {
+    font-size: 0.52em;
+  }
+
+  .instructions-label {
+    font-size: 0.9em;
+  }
+
+  .game-instructions ol {
+    font-size: 0.9em;
+  }
+
+  table {
+    border-spacing: 6px;
+    padding: 14px;
+  }
+
+  td {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+  }
+
+  .hint-btn,
+  .shuffle-btn {
+    padding: 10px 18px;
+    font-size: 0.95em;
+  }
+}
+
 
 table {
   border-collapse: separate;
@@ -214,23 +366,16 @@ td:not(.empty)::before {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent 50%);
 }
 
-.controls {
-  text-align: center;
-  margin-top: 30px;
-}
-
+.hint-btn,
 .shuffle-btn {
   font-family: 'Fredoka', cursive;
-  font-size: 1.4em;
+  font-size: 1.2em;
   font-weight: 500;
-  padding: 18px 35px;
-  background: #D16014;
-  color: #E2F9B8;
-  border: 4px solid #D16014;
+  padding: 14px 28px;
   border-radius: 0;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 
+  box-shadow:
     6px 6px 0px #313715,
     inset 2px 2px 0px rgba(255, 255, 255, 0.5),
     inset -2px -2px 0px rgba(0, 0, 0, 0.2);
@@ -242,6 +387,20 @@ td:not(.empty)::before {
   image-rendering: crisp-edges;
 }
 
+.hint-btn {
+  background: #BBCE8A;
+  color: #313715;
+  border: 4px solid #939F5C;
+  text-shadow: none;
+}
+
+.shuffle-btn {
+  background: #D16014;
+  color: #E2F9B8;
+  border: 4px solid #D16014;
+}
+
+.hint-btn::before,
 .shuffle-btn::before {
   content: '';
   position: absolute;
@@ -253,21 +412,108 @@ td:not(.empty)::before {
   transition: left 0.5s ease;
 }
 
+.hint-btn:hover,
 .shuffle-btn:hover {
   transform: translateY(-2px) translateX(-2px);
-  box-shadow: 
+  box-shadow:
     8px 8px 0px #313715,
     inset 2px 2px 0px rgba(255, 255, 255, 0.6),
     inset -2px -2px 0px rgba(0, 0, 0, 0.2);
+}
+
+.hint-btn:hover {
+  background: #E2F9B8;
+}
+
+.shuffle-btn:hover {
   background: #D16014;
 }
 
+.hint-btn:active,
 .shuffle-btn:active {
   transform: translateY(1px) translateX(1px);
-  box-shadow: 
+  box-shadow:
     3px 3px 0px #313715,
     inset 2px 2px 0px rgba(255, 255, 255, 0.4),
     inset -2px -2px 0px rgba(0, 0, 0, 0.3);
+}
+
+td.hint {
+  background: #E2F9B8;
+  border-color: #D16014;
+  box-shadow:
+    4px 4px 0px #D16014,
+    inset 2px 2px 0px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.2);
+  animation: hintPulse 0.7s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+td.hint-target {
+  animation: hintTargetPulse 0.7s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 0 4px #E2F9B8,
+    4px 4px 0px #313715,
+    inset 2px 2px 0px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.hint-ghost {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #BBCE8A;
+  border: 3px solid #D16014;
+  color: #313715;
+  font-family: 'Fredoka', cursive;
+  font-size: 30px;
+  font-weight: 600;
+  box-shadow: 4px 4px 0px #313715;
+  animation: hintGhostSlide 1.1s ease-in-out infinite;
+}
+
+.hint-arrow {
+  position: fixed;
+  z-index: 1201;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #D16014;
+  border: 3px solid #E2F9B8;
+  box-shadow: 2px 2px 0px #313715;
+  pointer-events: none;
+  animation: hintGhostSlide 1.1s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes hintTargetPulse {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.05); filter: brightness(1.15); }
+}
+
+@keyframes hintGhostSlide {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate(var(--hint-dx), var(--hint-dy)) scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(var(--hint-dx), var(--hint-dy)) scale(0.85);
+    opacity: 0;
+  }
 }
 
 /* Credits */
@@ -282,29 +528,6 @@ td:not(.empty)::before {
   color: #313715;
   margin: 0;
   text-shadow: 2px 2px 0px #E2F9B8;
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-  .game-container {
-    margin: 10px;
-    padding: 20px;
-  }
-  
-  h1 {
-    font-size: 2em;
-  }
-  
-  td {
-    width: 60px;
-    height: 60px;
-    font-size: 24px;
-  }
-  
-  table {
-    border-spacing: 6px;
-    padding: 15px;
-  }
 }
 
 /* Floating decorative elements removed for clean pixel art aesthetic */
@@ -572,62 +795,116 @@ td:not(.empty)::before {
   }
 }
 
-/* Mobile Responsive Design */
-@media (max-width: 768px) {
+/* Mobile stacked layout */
+@media (max-width: 700px) {
   body {
-    padding: 0 !important;
-    margin: 0 !important;
-    min-height: 100vh;
-    min-height: 100dvh;
-    min-height: 100svh;
-    background-size: cover !important;
-    background-attachment: fixed;
-    background-position: center center;
-    background-repeat: no-repeat;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
+    padding: 20px 16px 20px;
   }
-  
+
+  .parallax-bg {
+    height: 140%;
+    top: -20%;
+  }
+
   .game-container {
     max-width: 100%;
-    padding: 20px;
-    padding-top: 60px;
-    margin: 0;
+    padding: 52px 14px 20px;
+    margin: 0 auto;
   }
-  
+
+  .game-header {
+    margin-bottom: 68px;
+  }
+
   h1 {
-    font-size: 1.5em;
-    margin-bottom: 15px;
+    font-size: clamp(1.05em, 4.8vw, 1.45em);
+    margin-bottom: 14px;
   }
-  
+
   .game-subtitle {
-    font-size: 0.7em;
-    margin-bottom: 15px;
-    line-height: 1.3;
+    font-size: clamp(0.45em, 2.2vw, 0.62em);
+    margin-bottom: 0;
+    line-height: 1.45;
+    padding: 0 8px;
   }
-  
+
+  .play-area {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .game-side {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
+    max-width: 420px;
+  }
+
+  .board-column {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .side-controls,
+  .board-controls {
+    display: none !important;
+  }
+
+  .mobile-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .game-instructions {
+    padding: 12px 14px 10px;
+  }
+
+  .instructions-label {
+    font-size: 0.85em;
+    margin-bottom: 14px;
+  }
+
+  .game-instructions ol {
+    font-size: 0.88em;
+  }
+
+  .game-instructions li + li {
+    margin-top: 8px;
+  }
+
+  .puzzle-container {
+    width: 100%;
+  }
+
   table {
-    width: 350px;
-    height: 350px;
+    width: min(92vw, 360px);
+    height: auto;
+    border-spacing: 5px;
+    padding: 12px;
+    margin: 0 auto;
   }
-  
+
   td {
-    width: 80px;
-    height: 80px;
-    font-size: 1.2em;
+    width: clamp(58px, 18vw, 78px);
+    height: clamp(58px, 18vw, 78px);
+    font-size: clamp(1em, 4.5vw, 1.25em);
   }
-  
+
+  .hint-btn,
   .shuffle-btn {
-    padding: 20px 30px;
-    font-size: 1em;
-    margin-top: 20px;
+    padding: 10px 16px;
+    font-size: 0.9em;
+    width: auto;
+    min-width: 110px;
   }
-  
+
   .bubble-popup {
     max-width: 90%;
     padding: 12px;
@@ -638,119 +915,135 @@ td:not(.empty)::before {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1000;
-    width: 200px;
-    height: 200px;
+    width: min(200px, 70vw);
+    height: min(200px, 70vw);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
   }
-  
+
   .success-message {
     font-size: 0.6em;
     padding: 15px;
     max-width: 90%;
-    width: 280px;
-    height: 280px;
+    width: min(280px, 80vw);
+    height: auto;
+    min-height: 160px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
   }
-  
+
+  .credits {
+    margin-top: 64px;
+    margin-bottom: 0;
+  }
+
   .credits p {
-    font-size: 0.7em;
+    font-size: 0.65em;
     color: #313715;
     text-shadow: 2px 2px 0px #E2F9B8;
+  }
+
+  .hint-ghost {
+    font-size: clamp(18px, 6vw, 28px);
   }
 }
 
 @media (max-width: 480px) {
   body {
-    padding: 0 !important;
-    margin: 0 !important;
-    min-height: 100vh;
-    min-height: 100dvh;
-    min-height: 100svh;
-    background-size: cover !important;
-    background-attachment: fixed;
-    background-position: center center;
-    background-repeat: no-repeat;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
+    padding: 18px 12px 16px;
   }
-  
+
   .game-container {
-    padding: 15px;
-    padding-top: 50px;
+    padding: 48px 10px 16px;
   }
-  
+
+  .game-header {
+    margin-bottom: 58px;
+  }
+
   h1 {
-    font-size: 1.3em;
-    margin-bottom: 10px;
+    font-size: 1.05em;
+    margin-bottom: 12px;
   }
-  
+
   .game-subtitle {
-    font-size: 0.6em;
-    margin-bottom: 10px;
+    font-size: 0.48em;
   }
-  
+
+  .play-area {
+    gap: 14px;
+  }
+
+  .game-side,
+  .board-column {
+    flex: 0 0 auto;
+  }
+
+  .game-instructions {
+    padding: 10px 12px 8px;
+  }
+
+  .instructions-label {
+    font-size: 0.75em;
+    margin-bottom: 12px;
+  }
+
+  .game-instructions ol {
+    font-size: 0.82em;
+  }
+
   table {
-    width: 300px;
-    height: 300px;
-  }
-  
-  td {
-    width: 70px;
-    height: 70px;
-    font-size: 1.1em;
-  }
-  
-  .shuffle-btn {
-    padding: 18px 26px;
-    font-size: 0.9em;
-    margin-top: 15px;
-  }
-  
-  .bubble-popup {
-    max-width: 95%;
+    width: min(94vw, 320px);
+    border-spacing: 4px;
     padding: 10px;
-    font-size: 0.4em;
-    line-height: 1.1;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1000;
-    width: 180px;
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
   }
-  
+
+  td {
+    width: clamp(52px, 17vw, 68px);
+    height: clamp(52px, 17vw, 68px);
+    font-size: clamp(0.95em, 4.2vw, 1.1em);
+  }
+
+  .mobile-controls {
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .hint-btn,
+  .shuffle-btn {
+    padding: 8px 14px;
+    font-size: 0.85em;
+    width: auto;
+    min-width: 100px;
+  }
+
+  .bubble-popup {
+    font-size: 0.42em;
+    width: min(180px, 72vw);
+    height: min(180px, 72vw);
+  }
+
   .success-message {
     font-size: 0.5em;
+    width: min(240px, 85vw);
     padding: 12px;
-    max-width: 95%;
-    width: 240px;
-    height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
   }
-  
+
+  .credits {
+    margin-top: 56px;
+  }
+
   .credits p {
-    font-size: 0.6em;
-    color: #313715;
-    text-shadow: 2px 2px 0px #E2F9B8;
+    font-size: 0.55em;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-bg {
+    transform: none !important;
   }
-  
+}

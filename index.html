@@ -19,6 +19,7 @@
     />
   </head>
   <body>
+    <div class="parallax-bg" aria-hidden="true"></div>
     <div class="game-container">
       <header class="game-header">
         <h1>SHUFFLE PUZZLE GARDEN</h1>
@@ -27,37 +28,59 @@
         </p>
       </header>
 
-      <div class="puzzle-container">
-        <table id="puzzle">
-          <tr>
-            <td>1</td>
-            <td>2</td>
-            <td>3</td>
-            <td>4</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>6</td>
-            <td>7</td>
-            <td>8</td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td>10</td>
-            <td>11</td>
-            <td>12</td>
-          </tr>
-          <tr>
-            <td>13</td>
-            <td>14</td>
-            <td>15</td>
-            <td></td>
-          </tr>
-        </table>
-      </div>
+      <div class="play-area">
+        <aside class="game-side">
+          <p class="instructions-label">HOW TO PLAY</p>
+          <div class="game-instructions">
+            <ol>
+              <li>Slide a plot next to the farmer into his empty patch.</li>
+              <li>Keep planting until the plots grow in order from 1 to 15.</li>
+              <li>Ready to plant? Mix up the garden below.</li>
+            </ol>
+          </div>
+          <div class="side-controls">
+            <button onclick="shuffle()" class="shuffle-btn">SHUFFLE GARDEN</button>
+          </div>
+        </aside>
 
-      <div class="controls">
-        <button onclick="shuffle()" class="shuffle-btn">SHUFFLE GARDEN</button>
+        <div class="board-column">
+          <div class="puzzle-container">
+            <table id="puzzle">
+              <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>10</td>
+                <td>11</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>14</td>
+                <td>15</td>
+                <td></td>
+              </tr>
+            </table>
+          </div>
+          <div class="board-controls">
+            <button onclick="hint()" class="hint-btn">HINT</button>
+          </div>
+        </div>
+
+        <div class="mobile-controls">
+          <button onclick="shuffle()" class="shuffle-btn">SHUFFLE GARDEN</button>
+          <button onclick="hint()" class="hint-btn">HINT</button>
+        </div>
       </div>
 
       <div class="credits">

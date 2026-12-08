@@ -72,6 +72,8 @@ function move(event) {
 
 // Update the table with the new puzzle state
 function updateTable() {
+  clearHints();
+
   for (var i = 0; i < cells.length; i++) {
     var row = Math.floor(i / 4);
     var col = i % 4;
@@ -89,6 +91,146 @@ function updateTable() {
 
   // Check if puzzle is solved
   checkWin();
+}
+
+function findEmptyCell() {
+  for (var row = 0; row < 4; row++) {
+    for (var col = 0; col < 4; col++) {
+      if (gameBoard[row][col] === "") {
+        return [row, col];
+      }
+    }
+  }
+  return null;
+}
+
+var hintClearTimer = null;
+
+function getMovableTiles() {
+  var empty = findEmptyCell();
+  if (!empty) return [];
+
+  var emptyRow = empty[0];
+  var emptyCol = empty[1];
+  var neighbors = [
+    [emptyRow - 1, emptyCol],
+    [emptyRow + 1, emptyCol],
+    [emptyRow, emptyCol - 1],
+    [emptyRow, emptyCol + 1],
+  ];
+  var movable = [];
+
+  for (var i = 0; i < neighbors.length; i++) {
+    var row = neighbors[i][0];
+    var col = neighbors[i][1];
+    if (row >= 0 && row <= 3 && col >= 0 && col <= 3) {
+      movable.push({
+        row: row,
+        col: col,
+        value: gameBoard[row][col],
+      });
+    }
+  }
+
+  return movable;
+}
+
+function correctValueFor(row, col) {
+  if (row === 3 && col === 3) return "";
+  return row * 4 + col + 1;
+}
+
+function pickHintTile(movable) {
+  var empty = findEmptyCell();
+  var emptyTarget = correctValueFor(empty[0], empty[1]);
+
+  for (var i = 0; i < movable.length; i++) {
+    if (movable[i].value === emptyTarget) {
+      return movable[i];
+    }
+  }
+
+  for (var j = 0; j < movable.length; j++) {
+    var tile = movable[j];
+    if (tile.value !== correctValueFor(tile.row, tile.col)) {
+      return tile;
+    }
+  }
+
+  return movable[Math.floor(Math.random() * movable.length)];
+}
+
+function animateHintMove(fromCell, toCell, value) {
+  var fromRect = fromCell.getBoundingClientRect();
+  var toRect = toCell.getBoundingClientRect();
+  var dx = toRect.left - fromRect.left;
+  var dy = toRect.top - fromRect.top;
+
+  var ghost = document.createElement("div");
+  ghost.className = "hint-ghost";
+  ghost.textContent = value;
+  ghost.style.width = fromRect.width + "px";
+  ghost.style.height = fromRect.height + "px";
+  ghost.style.left = fromRect.left + "px";
+  ghost.style.top = fromRect.top + "px";
+  ghost.style.setProperty("--hint-dx", dx + "px");
+  ghost.style.setProperty("--hint-dy", dy + "px");
+  document.body.appendChild(ghost);
+
+  var arrow = document.createElement("div");
+  arrow.className = "hint-arrow";
+  arrow.style.left = fromRect.left + fromRect.width / 2 + "px";
+  arrow.style.top = fromRect.top + fromRect.height / 2 + "px";
+  arrow.style.setProperty("--hint-dx", dx + "px");
+  arrow.style.setProperty("--hint-dy", dy + "px");
+  document.body.appendChild(arrow);
+}
+
+function hint() {
+  clearHints();
+
+  var movable = getMovableTiles();
+  if (movable.length === 0) {
+    showBubblePopup(
+      "NO MOVES RIGHT NOW. TRY SHUFFLING THE GARDEN FIRST!",
+      "error"
+    );
+    return;
+  }
+
+  var suggestion = pickHintTile(movable);
+  var empty = findEmptyCell();
+  var fromIndex = suggestion.row * 4 + suggestion.col;
+  var toIndex = empty[0] * 4 + empty[1];
+  var fromCell = cells[fromIndex];
+  var toCell = cells[toIndex];
+
+  fromCell.classList.add("hint");
+  toCell.classList.add("hint-target");
+  animateHintMove(fromCell, toCell, suggestion.value);
+
+  showBubblePopup(
+    "SLIDE PLOT " + suggestion.value + " TOWARD THE FARMER!",
+    "success"
+  );
+
+  hintClearTimer = setTimeout(clearHints, 2800);
+}
+
+function clearHints() {
+  if (hintClearTimer) {
+    clearTimeout(hintClearTimer);
+    hintClearTimer = null;
+  }
+
+  for (var i = 0; i < cells.length; i++) {
+    cells[i].classList.remove("hint");
+    cells[i].classList.remove("hint-target");
+  }
+
+  document.querySelectorAll(".hint-ghost, .hint-arrow").forEach(function (el) {
+    el.remove();
+  });
 }
 
 // Check if the puzzle is solved
@@ -307,3 +449,34 @@ function showSuccessCelebration() {
     }, 500);
   });
 }
+
+// Parallax background on scroll
+(function initParallaxBackground() {
+  var parallaxBg = document.querySelector(".parallax-bg");
+  if (!parallaxBg) return;
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var ticking = false;
+
+  function updateParallax() {
+    ticking = false;
+    if (reduceMotion.matches) {
+      parallaxBg.style.setProperty("--parallax-y", "0px");
+      return;
+    }
+
+    var offset = window.scrollY * 0.35;
+    parallaxBg.style.setProperty("--parallax-y", offset + "px");
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateParallax();
+})();
